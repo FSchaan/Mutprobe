@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eine wichtige Nachricht</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; overflow-x: hidden;
+    font-family: system-ui, sans-serif; background: #111413; color: #eef2ee;
+  }
+  main { max-width: 420px; width: 100%; }
+  .emoji { font-size: 6rem; display: inline-block; animation: wackel 1.6s ease-in-out infinite; }
+  @keyframes wackel { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  h1 { font-size: 3rem; margin: 12px 0; }
+  p { font-size: 1.15rem; line-height: 1.5; margin: 14px 0; }
+  .klein { font-size: .85rem; opacity: .65; }
+  button, a.btn {
+    display: inline-block; margin: 8px; padding: 14px 22px;
+    border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+    font: 600 1.05rem system-ui, sans-serif; background: #b6ff3b; color: #111413;
+  }
+  #nein { background: #272d2b; color: #eef2ee; transition: transform .2s; }
+  #zurueck { position: fixed; top: 12px; left: 12px; margin: 0; padding: 10px 16px; font-size: .95rem; background: #272d2b; color: #eef2ee; }
+  .stempel { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 22px; font-weight: 800; text-transform: uppercase; animation: stempeln .35s ease-out; transform: rotate(var(--dreh)); color: var(--farbe); }
+  .bruder { --farbe: #ffd23f; --dreh: 4deg; padding: 12px 22px; border-top: 12px solid; border-bottom: 12px solid; font: 900 2rem Impact, system-ui, sans-serif; letter-spacing: .06em; }
+  @keyframes stempeln { from { transform: scale(2.2) rotate(var(--dreh)); opacity: 0; } }
+  .mut { --farbe: #b6ff3b; --dreh: -12deg; width: 170px; height: 170px; border-radius: 50%; border: 5px solid; outline: 2px solid; outline-offset: 5px; font-size: 1.25rem; line-height: 1.3; }
+  .match { --farbe: #ff5a3c; --dreh: 6deg; padding: 8px 26px; border: 6px double; border-radius: 6px; font: 900 2.8rem Georgia, serif; letter-spacing: .12em; }
+  .korb { --farbe: #6cb8ff; --dreh: -3deg; padding: 14px 20px; border: 4px dashed; font: 700 1.6rem ui-monospace, monospace; letter-spacing: .05em; }
+  @media (prefers-reduced-motion: reduce) { .stempel { animation: none; } }
+  #karte { display: flex; gap: 12px; margin: 10px 0; touch-action: pan-y; user-select: none; }
+  #karte button { flex: 1; margin: 0; padding: 18px 8px; border-radius: 20px; background: #272d2b; color: #eef2ee; }
+  #karte svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  #karte .punkt { stroke-width: 6; }
+  #karte .bart { fill: currentColor; }
+  #karte .mund { fill: #272d2b; }
+  #karte svg { animation: zappeln .5s steps(2) infinite; }
+  #mann svg { animation-delay: -.25s; }
+  @keyframes zappeln { 50% { transform: rotate(2.5deg) scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { #karte svg { animation: none; } }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .emoji { animation: none; } #nein { transition: none; } }
+</style>
+</head>
+<body>
+<button id="zurueck" hidden>← Zurück</button>
+<main>
+  <section id="start">
+    <span class="emoji">🖕</span>
+    <h1>Fick dich.</h1>
+    <p>Du hast gerade ernsthaft einen wildfremden QR-Code gescannt.</p>
+    <p>… aber irgendwie mag ich deine Risikobereitschaft. 👀</p>
+    <button id="weiter">Moment, was?</button>
+  </section>
+
+  <section id="frage" hidden>
+    <span class="stempel mut">Mutprobe<br>bestanden</span>
+    <p><strong>Neugierig, mutig und offenbar mit Zeit.</strong><br>Genau mein Typ. Date?</p>
+    <button id="ja">Na gut</button>
+    <button id="nein">Nein</button>
+  </section>
+
+  <section id="tuer" hidden>
+    <p><strong>Siehst du eher so oder so aus?</strong></p>
+    <div id="karte">
+      <button id="frau" aria-label="Eher die Person links, mit langen Haaren">
+        <svg viewBox="0 0 100 120">
+          <path d="M30 100C6 84 22 62 14 46C10 16 34 8 50 12s44-2 36 34c-6 24 14 34-10 56"/>
+          <path d="M50 12q-8-14 4-10M50 12q6-12 14-7"/>
+          <path d="M30 40q4-20 24-18q20 0 19 24q2 30-23 30q-25-2-20-36z"/>
+          <circle cx="40" cy="42" r="9"/><circle cx="62" cy="45" r="5"/>
+          <path class="punkt" d="M43 44h.1M61 44h.1"/>
+          <path d="M33 35l-5-6M39 33l-1-8M46 35l4-6M60 40l1-6M66 42l5-4"/>
+          <path d="M50 48q8 10-2 10"/>
+          <path d="M37 62q14 12 28-2q-12 4-28 2zM50 65v6h6v-7"/>
+          <path d="M44 76l-2 10M58 76l2 10M18 118q2-32 32-32t32 32"/>
+        </svg>
+      </button>
+      <button id="mann" aria-label="Eher die Person rechts, mit Bart">
+        <svg viewBox="0 0 100 120">
+          <path d="M28 46C20 8 44 8 50 10s32 2 24 38"/>
+          <path d="M48 10q-6-12 6-9q8 3 0 7"/>
+          <path d="M31 32q10-8 19 0q9-8 20-1"/>
+          <circle cx="40" cy="40" r="5"/><circle cx="61" cy="39" r="8"/>
+          <path class="punkt" d="M42 41h.1M58 39h.1"/>
+          <path d="M48 42q-12 16 5 14"/>
+          <path class="bart" d="M27 48l-9 20 10-2-8 22 13-6-2 24 13-12 6 20 6-20 13 13-2-24 13 5-8-21 9 2-9-19q-10 14-21 10q-14 8-24-2z"/>
+          <path class="mund" d="M39 64q12-6 22 1q-11 9-22-1z"/>
+          <path d="M28 92q-18 6-18 26M72 92q18 6 18 26"/>
+          <circle cx="24" cy="42" r="5"/><circle cx="77" cy="44" r="5"/>
+        </svg>
+      </button>
+    </div>
+    <p class="klein">← wischen oder antippen →</p>
+  </section>
+
+  <section id="bro" hidden>
+    <span class="stempel bruder">Leider nein</span>
+    <p>Aber empfiehl mich doch weiter.</p>
+    <button id="teilen">Teilen</button>
+  </section>
+
+  <section id="kontakt" hidden>
+    <span class="stempel match">Match*</span>
+    <p>Aber wer bist du eigentlich?<br>Schreib mir.</p>
+    <a class="btn" href="https://www.instagram.com/florianschaan/">@florianschaan auf Insta</a>
+    <p class="klein">Das „Fick dich“ nehme ich beim ersten Kaffee zurück. Vielleicht.<br>*einseitig, bisher</p>
+  </section>
+
+  <section id="absage" hidden>
+    <span class="stempel korb">Korb erhalten</span>
+    <p>Verständlich. Dann bleibt es beim „Fick dich“. Schönen Tag noch!</p>
+  </section>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const davor = { frage: "start", tuer: "frage", bro: "tuer", kontakt: "tuer", absage: "frage" };
+  const antworten = ["Sicher?", "Echt jetzt?", "Okay, letzte Chance"];
+  let seite = "start", versuche = 0;
+
+  function zeige(id) {
+    seite = id;
+    ["start", "frage", "tuer", "bro", "kontakt", "absage"].forEach(s => $(s).hidden = s !== id);
+    $("zurueck").hidden = id === "start";
+    // Nein-Button bei jedem Seitenwechsel zurücksetzen
+    versuche = 0;
+    $("nein").style.transform = "";
+    $("nein").textContent = "Nein";
+  }
+
+  $("weiter").onclick = () => zeige("frage");
+  $("ja").onclick = () => zeige("tuer");
+  $("frau").onclick = () => wischen || zeige("kontakt");
+  $("mann").onclick = () => wischen || zeige("bro");
+
+  // Wischen: nach links = linkes Bild, nach rechts = rechtes Bild
+  const karte = $("karte");
+  let startX = null, wischen = false;
+  karte.onpointerdown = e => { startX = e.clientX; wischen = false; };
+  window.addEventListener("pointermove", e => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 10) wischen = true;
+    karte.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`;
+  });
+  const loslassen = e => {
+    if (startX === null) return;
+    const dx = e.type === "pointerup" ? e.clientX - startX : 0;
+    startX = null;
+    karte.style.transform = "";
+    if (Math.abs(dx) > 70) zeige(dx < 0 ? "kontakt" : "bro");
+  };
+  window.addEventListener("pointerup", loslassen);
+  window.addEventListener("pointercancel", loslassen);
+  $("zurueck").onclick = () => zeige(davor[seite]);
+
+  // Teilen-Dialog des Handys, sonst Link kopieren
+  $("teilen").onclick = async () => {
+    const url = location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: "Eine wichtige Nachricht", url });
+      else { await navigator.clipboard.writeText(url); $("teilen").textContent = "Link kopiert"; }
+    } catch (e) {
+      if (e.name !== "AbortError") prompt("Link zum Kopieren:", url);
+    }
+  };
+
+  // Der Nein-Button weicht dreimal aus, danach darf man wirklich Nein sagen
+  $("nein").onclick = () => {
+    if (versuche === 3) return zeige("absage");
+    const x = [70, -110, 40][versuche], y = [60, 90, -10][versuche];
+    $("nein").style.transform = `translate(${x}px, ${y}px)`;
+    $("nein").textContent = antworten[versuche++];
+  };
+</script>
+</body>
+</html>
