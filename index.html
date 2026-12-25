@@ -102,13 +102,13 @@
   <section id="bro" hidden>
     <span class="stempel bruder">Leider nein</span>
     <p>Aber empfiehl mich doch weiter.</p>
-    <button id="teilen">Teilen</button>
+    <button id="teilen" data-goatcounter-click="4-teilen">Teilen</button>
   </section>
 
   <section id="kontakt" hidden>
     <span class="stempel match">Match*</span>
     <p>Aber wer bist du eigentlich?<br>Schreib mir.</p>
-    <a class="btn" href="https://www.instagram.com/florianschaan/">@florianschaan auf Insta</a>
+    <a class="btn" href="https://www.instagram.com/florianschaan/" data-goatcounter-click="4-insta">@florianschaan auf Insta</a>
     <p class="klein">Das „Fick dich“ nehme ich beim ersten Kaffee zurück. Vielleicht.<br>*einseitig, bisher</p>
   </section>
 
@@ -124,7 +124,9 @@
   const antworten = ["Sicher?", "Echt jetzt?", "Okay, letzte Chance"];
   let seite = "start", versuche = 0;
 
-  function zeige(id) {
+  function zeige(id, zaehlen = true) {
+    const namen = { frage: "1-moment-was", tuer: "2-na-gut", kontakt: "3-skizze-links", bro: "3-skizze-rechts", absage: "2-nein" };
+    if (zaehlen && namen[id]) window.goatcounter?.count?.({ path: namen[id], event: true });
     seite = id;
     ["start", "frage", "tuer", "bro", "kontakt", "absage"].forEach(s => $(s).hidden = s !== id);
     $("zurueck").hidden = id === "start";
@@ -158,7 +160,7 @@
   };
   window.addEventListener("pointerup", loslassen);
   window.addEventListener("pointercancel", loslassen);
-  $("zurueck").onclick = () => zeige(davor[seite]);
+  $("zurueck").onclick = () => zeige(davor[seite], false);
 
   // Teilen-Dialog des Handys, sonst Link kopieren
   $("teilen").onclick = async () => {
@@ -179,5 +181,7 @@
     $("nein").textContent = antworten[versuche++];
   };
 </script>
+<script data-goatcounter="https://fschaan.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
